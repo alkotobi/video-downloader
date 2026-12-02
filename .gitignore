@@ -1,0 +1,19 @@
+# Build output
+/bin/
+/mdl
+*.exe
+
+# Runtime data
+/data/
+*.part
+*.state
+
+# Logs / temp
+*.log
+*.tmp
+*.out
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

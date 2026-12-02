@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ytgui — YouTube downloader</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">▶</span>
+        <h1>ytgui</h1>
+        <span class="tag">yt-dlp</span>
+      </div>
+      <div class="meta" id="meta" title="App version · platform · download folder">
+        <span id="meta-version">…</span>
+        <button id="btn-update" class="linkbtn" title="Download latest yt-dlp binary">↻ update</button>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab is-active" data-tab="search" role="tab">Search</button>
+      <button class="tab" data-tab="paste" role="tab">Paste link</button>
+      <button class="tab" data-tab="queue" role="tab">
+        Queue <span class="badge" id="queue-count">0</span>
+      </button>
+      <button class="tab" data-tab="downloaded" role="tab">
+        Downloaded <span class="badge" id="downloaded-count">0</span>
+      </button>
+      <button class="tab" data-tab="history" role="tab">
+        History <span class="badge" id="history-count">0</span>
+      </button>
+      <div class="settings" id="settings-row">
+        <label class="inline">
+          <span>Format</span>
+          <select id="setting-format">
+            <option value="bestvideo+bestaudio/best" selected>Mixed best (audio+video)</option>
+            <option value="best">Best single file</option>
+            <option value="audio-only">Audio only (m4a)</option>
+            <option value="1080">About 1080p</option>
+          </select>
+        </label>
+        <label class="inline">
+          <span>Save to</span>
+          <button type="button" id="btn-folder" class="folder-btn" title="Choose destination folder">
+            Choose…
+          </button>
+        </label>
+        <span class="folder-path" id="setting-outdir" title="">…</span>
+      </div>
+    </nav>
+
+    <main class="content" id="content">
+      <!-- SEARCH -->
+      <section class="view" data-view="search">
+        <form class="search-bar" id="search-form">
+          <input id="search-input" type="search" placeholder="Search YouTube…"
+                 autocomplete="off" aria-label="Search query" />
+          <button type="submit" id="search-btn">Search</button>
+        </form>
+        <div class="grid" id="search-results" aria-live="polite"></div>
+        <p class="empty" id="search-empty">Search for videos, channels, or playlists.</p>
+        <p class="hint" id="search-loading" hidden>Loading…</p>
+        <p class="error" id="search-error" hidden></p>
+      </section>
+
+      <!-- PASTE LINK -->
+      <section class="view" data-view="paste" hidden>
+        <form class="search-bar" id="link-form">
+          <input id="link-input" type="text"
+                 placeholder="Paste a YouTube video, channel or playlist URL…"
+                 aria-label="Media URL" />
+          <button type="submit" id="link-btn">Look up</button>
+        </form>
+        <div class="grid" id="link-results" aria-live="polite"></div>
+        <p class="empty" id="link-empty">Paste a link, then download one item or the whole playlist.</p>
+        <p class="hint" id="link-loading" hidden>Looking up…</p>
+        <p class="error" id="link-error" hidden></p>
+      </section>
+
+      <!-- QUEUE -->
+      <section class="view" data-view="queue" hidden>
+        <ul class="jobs" id="job-list" aria-live="polite"></ul>
+        <p class="empty" id="job-empty">No active downloads.</p>
+      </section>
+
+      <!-- DOWNLOADED -->
+      <section class="view" data-view="downloaded" hidden>
+        <div class="view-head">
+          <span>Downloaded files</span>
+        </div>
+        <div class="downloaded-grid" id="downloaded-grid" aria-live="polite"></div>
+        <p class="empty" id="downloaded-empty">No downloaded files yet.</p>
+      </section>
+
+      <!-- HISTORY -->
+      <section class="view" data-view="history" hidden>
+        <div class="view-head">
+          <span>Recent downloads</span>
+          <button type="button" id="btn-clear-history" class="linkbtn">Clear history</button>
+        </div>
+        <ul class="jobs" id="history-list" aria-live="polite"></ul>
+        <p class="empty" id="history-empty">Nothing downloaded yet.</p>
+      </section>
+    </main>
+
+    <footer class="statusbar">
+      <span id="status">Ready.</span>
+    </footer>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

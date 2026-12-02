@@ -1,0 +1,49 @@
+run:
+  timeout: 5m
+linters:
+  enable:
+    - errcheck
+    - govet
+    - staticcheck
+    - unused
+    - ineffassign
+    - gocyclo
+    - funlen
+    - lll
+    - gocritic
+    - revive
+    - errorlint
+    - wrapcheck
+    - noctx
+    - bodyclose
+    - contextcheck
+    - forbidigo
+    - depguard
+    - gosec
+    - misspell
+    - goconst
+    - prealloc
+    - unparam
+    - thelper
+    - tparallel
+    - paralleltest
+    - testpackage
+linters-settings:
+  gocyclo:
+    min-complexity: 12
+  funlen:
+    lines: 100
+    statements: 50
+  lll:
+    line-length: 120
+  depguard:
+    rules:
+      core:
+        files: ["internal/core/**"]
+        deny:
+          - pkg: mdl/internal
+            desc: core imports nothing internal
+issues:
+  exclude-rules:
+    - path: _test\.go
+      linters: [funlen, lll, goconst]
